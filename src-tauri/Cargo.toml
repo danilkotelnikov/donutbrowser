@@ -68,7 +68,7 @@ tokio = { version = "1", features = ["full", "sync"] }
 tokio-util = "0.7"
 # Only the process table. The default `gpu` module adds per-process GPU work to
 # every `RefreshKind::everything()` refresh.
-sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+sysinfo = { version = "0.38", default-features = false, features = ["system"] }
 # 0.23 turns on `simd-unsafe` by default, decoding via hand-written unsafe
 # AVX2/NEON. This crate decodes attacker-influenced input (proxy CONNECT auth,
 # extension payloads, os_crypt key blobs), and none of those paths are hot
@@ -261,3 +261,5 @@ default = ["custom-protocol"]
 # DO NOT remove this
 custom-protocol = ["tauri/custom-protocol"]
 e2e = []
+
+
