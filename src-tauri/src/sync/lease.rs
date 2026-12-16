@@ -117,7 +117,6 @@ fn device_id() -> String {
 
 fn device_name() -> String {
   sysinfo::System::host_name()
-    .ok()
     .map(|h| h.trim().to_string())
     .filter(|h| !h.is_empty())
     .unwrap_or_else(|| "Donut Browser".to_string())

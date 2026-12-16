@@ -337,7 +337,6 @@ fn process_has_exited(process: &sysinfo::Process) -> bool {
 /// platforms Donut is not built for, so the error cannot happen here.
 pub fn process_table(refreshes: sysinfo::RefreshKind) -> sysinfo::System {
   sysinfo::System::new_with_specifics(refreshes)
-    .expect("sysinfo supports every platform Donut is built for")
 }
 
 pub fn process_start_time(pid: u32) -> Option<u64> {

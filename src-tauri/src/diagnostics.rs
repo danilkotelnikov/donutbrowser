@@ -293,10 +293,11 @@ fn facts(
 
 /// The OS release, CPU threads, memory and, on Linux, the session type.
 fn system_line() -> String {
-  let gib = sysinfo::System::new().map_or(0.0, |mut system| {
+  let gib = {
+    let mut system = sysinfo::System::new();
     system.refresh_memory();
     (system.total_memory() as f64 / (1024.0 * 1024.0 * 1024.0)).round()
-  });
+  };
   let cpus = std::thread::available_parallelism().map_or(0, std::num::NonZeroUsize::get);
   let mut line = format!(
     "os_version=\"{}\" kernel={} cpus={cpus} memory_gb={gib}",
