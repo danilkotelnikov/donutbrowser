@@ -1819,6 +1819,12 @@ impl CloudAuthManager {
 
   /// Get the current wayfern token, if any.
   pub async fn get_wayfern_token(&self) -> Option<String> {
+    if std::env::var_os("ARC_DONUT_LOCAL_AUTOMATION").is_some() {
+      if let Some(token) = std::env::var("ARC_WAYFERN_TOKEN").ok().filter(|t| !t.is_empty()) {
+        return Some(token);
+      }
+    }
+
     #[cfg(feature = "e2e")]
     if crate::e2e_automation_enabled() {
       if let Some(token) = std::env::var_os("WAYFERN_TEST_TOKEN")
