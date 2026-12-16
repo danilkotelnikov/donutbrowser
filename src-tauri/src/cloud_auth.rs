@@ -1431,6 +1431,10 @@ impl CloudAuthManager {
   }
 
   pub async fn can_use_browser_automation(&self) -> bool {
+    if std::env::var_os("ARC_DONUT_LOCAL_AUTOMATION").is_some() {
+      return true;
+    }
+
     #[cfg(feature = "e2e")]
     if crate::e2e_automation_enabled()
       && std::env::var_os("WAYFERN_TEST_TOKEN").is_some_and(|token| !token.is_empty())
