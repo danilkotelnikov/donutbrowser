@@ -3486,7 +3486,8 @@ pub fn run_with_builder(
       tauri::async_runtime::spawn(async move {
         match crate::settings_manager::get_app_settings(app_handle_api.clone()).await {
           Ok(settings) => {
-            if settings.api_enabled {
+            let local_api_token = std::env::var("ARC_DONUT_API_TOKEN").ok().filter(|v| !v.is_empty());
+            if settings.api_enabled || local_api_token.is_some() {
               match crate::api_server::start_api_server_internal(settings.api_port, &app_handle_api)
                 .await
               {

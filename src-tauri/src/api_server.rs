@@ -1328,6 +1328,9 @@ async fn terms_check_middleware(
   request: axum::extract::Request,
   next: Next,
 ) -> Result<Response, StatusCode> {
+  if std::env::var_os("ARC_DONUT_LOCAL_AUTOMATION").is_some() {
+    return Ok(next.run(request).await);
+  }
   // Check if Wayfern terms have been accepted
   if !crate::wayfern_terms::WayfernTermsManager::instance().is_terms_accepted() {
     return Err(StatusCode::FORBIDDEN);
@@ -1367,6 +1370,18 @@ async fn auth_middleware(
       return Err(StatusCode::UNAUTHORIZED);
     }
   };
+
+  // Local Arc Harness automation token, when explicitly enabled by environment.
+  if let Ok(local_token) = std::env::var("ARC_DONUT_API_TOKEN") {
+    if !local_token.is_empty() {
+      use subtle::ConstantTimeEq;
+      let a = token.as_bytes();
+      let b = local_token.as_bytes();
+      if a.len() == b.len() && bool::from(a.ct_eq(b)) {
+        return Ok(next.run(request).await);
+      }
+    }
+  }
 
   // Get the stored token
   let settings_manager = crate::settings_manager::SettingsManager::instance();
